@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urdu Handwriting Recognition</title>
+  <meta name="description" content="A live demo of an AI that reads handwritten Urdu, right to left, and compares its reading with ordinary text-reading software.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div class="brand">
+        <h1>Urdu Handwriting Recognition</h1>
+        <p class="sub">An AI that reads handwritten Urdu, right to left, the way a person does.</p>
+      </div>
+      <div class="aside">
+        <p class="sub-ur" dir="rtl" lang="ur">ہاتھ سے لکھی اردو، اب کمپیوٹر بھی پڑھ سکتا ہے</p>
+        <span class="pill" id="pill-device" role="status">Getting ready…</span>
+      </div>
+    </header>
+
+    <section class="strip" id="strip" aria-label="Samples">
+      <!-- preset cards are injected here -->
+      <label class="card upload" id="upload-card" title="Upload (U)" tabindex="0" role="button">
+        <input type="file" id="file" accept="image/*" hidden>
+        <span class="key">U</span>
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="upl-text">Try your own handwriting<br><small>a photo of one line</small></span>
+      </label>
+    </section>
+
+    <main class="stage" id="stage">
+      <div class="paper idle" id="paper">
+        <div class="img-wrap" id="img-wrap">
+          <img id="line-img" src="/presets/06499.jpg" alt="The handwritten line being read">
+          <canvas id="attn" aria-hidden="true"></canvas>
+        </div>
+        <div class="hint" id="hint">
+          <h2 class="hint-title">Pick a handwritten line above to begin</h2>
+          <ol class="how">
+            <li><b>1</b>Choose a sample, or upload a photo of your own writing</li>
+            <li><b>2</b>Watch the AI read it, word by word, from right to left</li>
+            <li><b>3</b>See how many letters it got right</li>
+          </ol>
+        </div>
+        <p class="reading" id="reading" role="status">Reading the handwriting…</p>
+        <p class="glow-note" id="glow-note"><span class="swatch" aria-hidden="true"></span>The glow shows where the AI is looking</p>
+      </div>
+
+      <div class="output" id="output" dir="rtl" lang="ur"><span id="out-text"></span><span class="caret" id="caret"></span></div>
+
+      <section class="ledger" id="results" aria-label="Results">
+        <div class="ledger-head">
+          <h2>What was written vs. what each one read</h2>
+          <p class="legend"><span class="swatch" aria-hidden="true"></span>black marks a mistake</p>
+        </div>
+
+        <div class="gt-input" id="gt-input-wrap">
+          <label for="gt-input">Type what was written</label>
+          <input id="gt-input" dir="rtl" lang="ur" placeholder="Type the words that were written" autocomplete="off">
+        </div>
+
+        <div class="row written">
+          <div class="who">What was written</div>
+          <div class="urdu" dir="rtl" lang="ur" id="gt-runs"></div>
+          <div class="fig"></div>
+        </div>
+        <div class="row ours">
+          <div class="who">Our AI<span class="meta" id="meta-ours"></span></div>
+          <div class="urdu" dir="rtl" lang="ur" id="hyp-runs"></div>
+          <div class="fig"><span class="big" id="cer-ours"></span><span class="small">of letters read correctly</span></div>
+        </div>
+        <div class="row theirs">
+          <div class="who">Ordinary text-reading software<span class="meta">Tesseract, a popular free text reader</span></div>
+          <div class="urdu tess-text" dir="rtl" lang="ur" id="tess-runs"></div>
+          <div class="fig"><span class="big" id="cer-tess"></span><span class="small">of letters read correctly</span></div>
+        </div>
+      </section>
+
+      <div class="verdict" id="verdict"></div>
+    </main>
+
+    <footer class="foot">
+      <p id="foot-stat">Tested on <b>1,061 handwritten lines</b> it had never seen, our AI read <b>91%</b> of letters correctly and ordinary software <b>35%</b>. The samples above were picked for this demo.</p>
+      <p class="keys" id="keys"><kbd>1</kbd> to <kbd>6</kbd> sample, <kbd>U</kbd> upload, <kbd>Space</kbd> replay, <kbd>R</kbd> reset, <kbd>F</kbd> fullscreen, <kbd>?</kbd> hide</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

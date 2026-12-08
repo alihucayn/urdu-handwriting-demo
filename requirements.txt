@@ -1,0 +1,9 @@
+# runtime (Python 3.10 to 3.12)
+torch>=2.2
+transformers==4.48.1
+numpy<2.3
+opencv-python-headless>=4.8
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+pytesseract>=0.3.10

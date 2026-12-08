@@ -1,0 +1,5 @@
+# only for the scripts in tools/ (re-running the test set, rebuilding presets, screenshots)
+-r requirements.txt
+pandas
+tqdm
+playwright
