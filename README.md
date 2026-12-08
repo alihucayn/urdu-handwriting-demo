@@ -29,7 +29,7 @@ You need **Python 3.10, 3.11 or 3.12** (tested with 3.11) and **Git with [Git LF
 
 ```bash
 git lfs install
-git clone <repo-url> urdu-handwriting-demo
+git clone https://github.com/alihucayn/urdu-handwriting-demo.git
 cd urdu-handwriting-demo
 ```
 
